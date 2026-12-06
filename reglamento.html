@@ -36,7 +36,7 @@
             font-family: 'Inter', sans-serif;
         }
         section {
-            scroll-margin-top: 80px; /* Adjust this if you want more or less space */
+            scroll-margin-top: 80px;
         }
         /* Glassmorphism styling */
         .glass {
@@ -73,23 +73,133 @@
         .animate-float {
             animation: float 6s ease-in-out infinite;
         }
+        /* PDF Dropdown */
+        .pdf-dropdown {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+            overflow: hidden;
+        }
+        .dark .pdf-dropdown {
+            border-color: #374151;
+            background-color: #1f2937;
+        }
+        .pdf-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+            transition: background-color 0.2s;
+        }
+        .pdf-summary::-webkit-details-marker {
+            display: none;
+        }
+        .pdf-summary:hover {
+            background-color: #f1f3f4;
+        }
+        .dark .pdf-summary:hover {
+            background-color: #374151;
+        }
+        .pdf-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .doc-icon {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            fill: #333;
+        }
+        .dark .doc-icon {
+            fill: #e5e7eb;
+        }
+        .pdf-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #5f6368;
+            flex-shrink: 0;
+        }
+        .dark .pdf-actions {
+            color: #9ca3af;
+        }
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-decoration: none;
+            color: inherit;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .download-btn:hover {
+            background-color: #e0e0e0;
+            color: #1f1f1f;
+        }
+        .dark .download-btn:hover {
+            background-color: #4b5563;
+            color: #ffffff;
+        }
+        .divider {
+            width: 1px;
+            height: 20px;
+            background-color: #dadce0;
+        }
+        .dark .divider {
+            background-color: #4b5563;
+        }
+        .chevron {
+            transition: transform 0.25s ease;
+            margin-left: 4px;
+        }
+        details[open] .chevron {
+            transform: rotate(180deg);
+        }
+        .pdf-viewer-container {
+            border-top: 1px solid #e0e0e0;
+            background-color: #525659;
+            width: 100%;
+            height: 75vh;
+        }
+        .dark .pdf-viewer-container {
+            border-top-color: #374151;
+        }
+        .pdf-viewer-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-gray-900 text-slate-800 dark:text-gray-100 transition-colors duration-300">
+<body class="flex flex-col min-h-screen bg-slate-50 dark:bg-gray-900 text-slate-800 dark:text-gray-100 transition-colors duration-300">
 
     <!-- Header Navigation -->
     <header class="fixed top-0 left-0 right-0 z-50 glass transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
 
-                <!-- Hamburguer Menu -->
+                <!-- Hamburger Menu -->
                 <div class="flex items-center space-x-4">
                     <button id="menu-btn" class="text-slate-700 dark:text-gray-300 hover:text-blue-600 focus:outline-none p-2 rounded-lg bg-slate-100 dark:bg-gray-800 transition-colors">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
                     </button>
-                </div>    
+                </div>
 
                 <!-- Logo -->
                 <a href="#home" class="flex items-center space-x-2">
@@ -136,9 +246,10 @@
             </div>
         </div>
     </header>
+
     <!-- Backdrop overlay -->
     <div id="sideMenuBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
-    
+
     <!-- Side Panel Drawer -->
     <aside id="menudropdown" class="fixed top-0 left-0 bottom-0 w-80 max-w-full bg-white dark:bg-gray-900 border-r border-slate-200 dark:border-gray-800 shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
         <!-- Sidebar Header / Close Button -->
@@ -160,18 +271,45 @@
         </div>
     </aside>
 
-<!---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------->
+    <!-- Main Content Wrapper -->
+    <main class="flex-1 w-full pt-24 pb-12">
+        <section id="reglamento">
+            <details class="pdf-dropdown">
+                <summary class="pdf-summary">
+                    <div class="pdf-info">
+                        <!-- Icono de documento -->
+                        <svg class="doc-icon" viewBox="0 0 24 24">
+                            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                        </svg>
+                        <span>Reglamento Interno de B-RAMS</span>
+                    </div>
 
+                    <div class="pdf-actions">
+                        <a
+                            href="reglamentos/reglamento-interno-b-rams.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="download-btn"
+                            title="Abrir PDF en una nueva pestaña"
+                            onclick="event.stopPropagation();"
+                        >
+                            •••
+                        </a>
 
-    <!-- Home Section -->
-    <section id="reglamento" class="pt-20 pb-0">
-       <div style="width: 100%; height: 800px; position: relative;">
-            <iframe src="reglamentos/reglamento-interno-b-rams.pdf" width="100%" height="100%" style="border: none;">
-                <p>Your browser does not support PDFs. <a href="reglamentos/reglamento-interno-b-rams.pdf">Download the PDF</a>.</p>
-            </iframe>
-        </div>
-    </section>
+                        <div class="divider"></div>
 
+                        <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </summary>
+
+                <div class="pdf-viewer-container">
+                    <iframe src="reglamentos/reglamento-interno-b-rams.pdf#view=FitH" title="Visor de PDF"></iframe>
+                </div>
+            </details>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="bg-slate-900 text-gray-400 py-12 border-t border-gray-800">
@@ -210,7 +348,7 @@
             </div>
 
             <div class="pt-8 border-t border-gray-800 text-center text-xs text-gray-500">
-                <p>&copy; 2026 Bio-Robotics & Advanced Medical Systems. All rights reserved.</p>
+                <p>© 2026 Bio-Robotics & Advanced Medical Systems. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -220,7 +358,7 @@
         // Theme toggler
         const themeToggle = document.getElementById('themeToggle');
         const themeToggleMobile = document.getElementById('themeToggleMobile');
-        
+
         function toggleTheme() {
             if (document.documentElement.classList.contains('dark')) {
                 document.documentElement.classList.remove('dark');
@@ -230,7 +368,7 @@
                 localStorage.theme = 'dark';
             }
         }
-        
+
         if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
         if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
 
@@ -249,13 +387,11 @@
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                // Remove active styling from all buttons
                 filterBtns.forEach(b => {
                     b.classList.remove('active', 'bg-blue-600', 'text-white');
                     b.classList.add('bg-slate-200', 'dark:bg-gray-800', 'text-slate-700', 'dark:text-gray-300');
                 });
 
-                // Apply active style to clicked button
                 btn.classList.add('active', 'bg-blue-600', 'text-white');
                 btn.classList.remove('bg-slate-200', 'dark:bg-gray-800', 'text-slate-700', 'dark:text-gray-300');
 
@@ -273,19 +409,16 @@
 
         // --- Footer a Galeria Filtering ---
         document.querySelectorAll('.footer-filter-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-             const filterValue = link.getAttribute('data-filter');
-        
-            const targetFilterBtn = document.querySelector(`.filter-btn[data-filter="${filterValue}"]`);
-        
-            if (targetFilterBtn) {
-                targetFilterBtn.click();
-        }
-    });
-}); 
+            link.addEventListener('click', () => {
+                const filterValue = link.getAttribute('data-filter');
+                const targetFilterBtn = document.querySelector(`.filter-btn[data-filter="${filterValue}"]`);
+                if (targetFilterBtn) {
+                    targetFilterBtn.click();
+                }
+            });
+        });
 
-
-        //Menu Dropdown
+        // Menu Dropdown
         const menuBtn = document.getElementById('menu-btn');
         const closeSideMenu = document.getElementById('closeSideMenu');
         const sideDrawer = document.getElementById('menudropdown');
@@ -293,18 +426,13 @@
         const sideLinks = document.querySelectorAll('#menudropdown a');
 
         function openSideMenu() {
-            // Remove the hidden class in case it was there
             sideDrawer.classList.remove('hidden');
-            // Slide panel in from left
             sideDrawer.classList.remove('-translate-x-full');
-            // Fade in blur backdrop
             sideMenuBackdrop.classList.remove('opacity-0', 'pointer-events-none');
         }
 
         function closeSideMenuDrawer() {
-            // Slide panel back out to the left
             sideDrawer.classList.add('-translate-x-full');
-            // Fade out blur backdrop
             sideMenuBackdrop.classList.add('opacity-0', 'pointer-events-none');
         }
 
@@ -320,13 +448,17 @@
         function openModal(imageSrc) {
             const modal = document.getElementById('imageModal');
             const modalImage = document.getElementById('modalImage');
-            modalImage.src = imageSrc;
-            modal.classList.remove('hidden');
+            if (modal && modalImage) {
+                modalImage.src = imageSrc;
+                modal.classList.remove('hidden');
+            }
         }
 
         function closeModal() {
             const modal = document.getElementById('imageModal');
-            modal.classList.add('hidden');
+            if (modal) {
+                modal.classList.add('hidden');
+            }
         }
     </script>
 </body>
